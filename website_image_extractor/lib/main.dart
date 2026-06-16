@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'modules/url_selector.dart';
 void main() {
   runApp(const MainApp());
 }
@@ -11,8 +12,13 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
+        body: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+            ),
+            UrlSelector(),
+          ],
         ),
       ),
     );
