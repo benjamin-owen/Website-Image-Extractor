@@ -19,6 +19,16 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
 }
 
+static gboolean contains_ignore_case(const gchar* value, const gchar* needle) {
+  if (value == nullptr || needle == nullptr) {
+    return FALSE;
+  }
+
+  g_autofree gchar* value_lower = g_ascii_strdown(value, -1);
+  g_autofree gchar* needle_lower = g_ascii_strdown(needle, -1);
+  return g_strrstr(value_lower, needle_lower) != nullptr;
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -33,6 +43,16 @@ static void my_application_activate(GApplication* application) {
   // If running on Wayland assume the header bar will work (may need changing
   // if future cases occur).
   gboolean use_header_bar = TRUE;
+  const gchar* current_desktop = g_getenv("XDG_CURRENT_DESKTOP");
+  const gchar* session_desktop = g_getenv("DESKTOP_SESSION");
+
+  // KDE/Plasma's native title bar is typically slimmer than GTK CSD header
+  // bars, so prefer it to avoid oversized window chrome.
+  if (contains_ignore_case(current_desktop, "kde") ||
+      contains_ignore_case(current_desktop, "plasma") ||
+      contains_ignore_case(session_desktop, "plasma")) {
+    use_header_bar = FALSE;
+  }
 #ifdef GDK_WINDOWING_X11
   GdkScreen* screen = gtk_window_get_screen(window);
   if (GDK_IS_X11_SCREEN(screen)) {
