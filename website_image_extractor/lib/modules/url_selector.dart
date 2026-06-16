@@ -1,3 +1,5 @@
+// A widget that contains the URL entry text field and button to grab images
+
 import 'package:flutter/material.dart';
 
 class UrlSelector extends StatefulWidget {
@@ -8,10 +10,12 @@ class UrlSelector extends StatefulWidget {
 }
 
 class _UrlSelectorState extends State<UrlSelector> {
+  // Text controller for URL input field
   final TextEditingController _urlController = TextEditingController();
 
   @override
   void dispose() {
+    // Dispose of the text controller
     _urlController.dispose();
     super.dispose();
   }
@@ -21,7 +25,13 @@ class _UrlSelectorState extends State<UrlSelector> {
     return Row(
       children: [
         Expanded(
-          child: Text('Enter URL:', textAlign: TextAlign.right),
+          child: Text(
+            'Enter URL:',
+            textAlign: TextAlign.right,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -43,7 +53,9 @@ class _UrlSelectorState extends State<UrlSelector> {
             onPressed: () {
               debugPrint('Requested URL: ${_urlController.text}');
             },
-            child: Text('Grab Images'),
+            child: Text(
+              'Grab Images'
+            ),
           ),
         ),
       ],
