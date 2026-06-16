@@ -1,7 +1,20 @@
 import 'package:flutter/material.dart';
 
-class UrlSelector extends StatelessWidget {
+class UrlSelector extends StatefulWidget {
   const UrlSelector({super.key});
+
+  @override
+  State<UrlSelector> createState() => _UrlSelectorState();
+}
+
+class _UrlSelectorState extends State<UrlSelector> {
+  final TextEditingController _urlController = TextEditingController();
+
+  @override
+  void dispose() {
+    _urlController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,6 +28,7 @@ class UrlSelector extends StatelessWidget {
         ),
         Expanded(
           child: TextField(
+            controller: _urlController,
             decoration: InputDecoration(
               hintText: 'URL',
               border: OutlineInputBorder(),
@@ -27,7 +41,7 @@ class UrlSelector extends StatelessWidget {
         Expanded(
           child: ElevatedButton(
             onPressed: () {
-              // Handle URL submission
+              debugPrint('Requested URL: ${_urlController.text}');
             },
             child: Text('Grab Images'),
           ),
